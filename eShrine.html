@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>e::Shrines</title>
+    <link rel="stylesheet" href="eShrineStyles.css">
+
+</head>
+
+<body>
+
+    <main>
+        <section>
+            <aside class="filterBar"> <!--filter bar-->
+                <h2 style="font-family:mingliu; font-size: 15px;">filter</h2>
+                <p style="text-align: center; margin: 0;">✚</p>
+                <div id="myBtnContainer">
+                    <button class="filterButton active" onclick="filterSelection('all')">all</button>
+                    <button class="filterButton" onclick="filterSelection('personal')">personal</button>
+                    <button class="filterButton" onclick="filterSelection('media')">media</button>
+
+                </div>
+
+                
+            </aside>
+
+            <nav class="shrineNav"> <!--shrine nav, wrapper to the buttons themselves-->
+                
+                <!--shrine button ! -->
+                <div class="filterDiv personal tab" onclick="showTab('katwerld')"> 
+                    <img src="shrineThumbnails/skyboxes_17.png" alt="katwerld!"> <!--shrine thumbnail-->
+                    <p>
+                        katwerld
+                        <br>
+                        A world made up entirely of catfolk.
+                    </p>
+
+                </div> 
+
+                <!--shrine button ! -->
+
+                <div class="filterDiv personal tab" onclick="showTab('fors')"> 
+                    <img src="shrineThumbnails/98f24b896b765c6918888e32336f94f2.jpg" alt="mikoeSkyscraper!"> <!--shrine thumbnail-->
+                    <p>
+                        F.O.R.S
+                        <br>
+                        Loss and gain of humanity.
+                    </p>
+                </div>
+
+                <div class="filterDiv media">
+                    <img class="tab" onclick="showTab('fantasticMrFox')" src="images/onoes.png"> <!--shrine thumbnail-->
+                    <p>
+                        FANTASTIC MR FOX
+                        <br>
+                        idk, test
+                    </p>
+                </div>
+
+                <!--shrine descriptions-->
+
+            </nav>
+            <div class="shrineDesc"> 
+
+
+                <div class="shrineCard tabContent" id="fors">
+                    <div> 
+                        <h2>F.O.R.S</h2>
+                        <hr>
+                            <div class="scrollableDiv">
+                                <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. At excepturi illum nemo blanditiis fuga accusantium, deserunt corrupti, eveniet esse cum fugiat saepe harum voluptates sapiente atque iure distinctio sit expedita.</p>  
+                            </div>                                          
+                    </div>
+                    
+                </div>
+
+
+
+                <div class="shrineCard2 tabContent" id="katwerld">
+                    <div> 
+                    <img src="shrineBanners/aa2deec309ddc8dcbaa21dee78729075.jpg" alt="Shrine Image">
+                            <h2 style="font-family: bubblegum; margin: 0;">katwerld</h2>
+                            <hr>
+                            <div class="scrollableDiv">
+                                <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. At excepturi illum nemo blanditiis fuga accusantium, deserunt corrupti, eveniet esse cum fugiat saepe harum voluptates sapiente atque iure distinctio sit expedita.</p>
+                            </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+                <div style="display: flex; margin-top: 20px; gap: 5px; font-size: 20px;">
+                    <span style="font-family: nintendo; font-size: 15px; color: grey;">return?</span>
+                    <a style="color: green"href="index.html">Y</a>/<a style="color: red;"href="eShrine.html">N</a>
+                </div>
+    </main>
+
+
+    <script>
+
+        filterSelection("all")
+function filterSelection(c) {
+  var x, i;
+  x = document.getElementsByClassName("filterDiv");
+  if (c == "all") c = "";
+  // Add the "show" class (display:block) to the filtered elements, and remove the "show" class from the elements that are not selected
+  for (i = 0; i < x.length; i++) {
+    w3RemoveClass(x[i], "show");
+    if (x[i].className.indexOf(c) > -1) w3AddClass(x[i], "show");
+  }
+}
+
+// Show filtered elements
+function w3AddClass(element, name) {
+  var i, arr1, arr2;
+  arr1 = element.className.split(" ");
+  arr2 = name.split(" ");
+  for (i = 0; i < arr2.length; i++) {
+    if (arr1.indexOf(arr2[i]) == -1) {
+      element.className += " " + arr2[i];
+    }
+  }
+}
+
+// Hide elements that are not selected
+function w3RemoveClass(element, name) {
+  var i, arr1, arr2;
+  arr1 = element.className.split(" ");
+  arr2 = name.split(" ");
+  for (i = 0; i < arr2.length; i++) {
+    while (arr1.indexOf(arr2[i]) > -1) {
+      arr1.splice(arr1.indexOf(arr2[i]), 1);
+    }
+  }
+  element.className = arr1.join(" ");
+}
+
+
+// Add active class to the current control button (highlight it)
+var btnContainer = document.getElementById("myBtnContainer");
+var btns = btnContainer.getElementsByClassName("filterButton");
+for (var i = 0; i < btns.length; i++) {
+  btns[i].addEventListener("click", function() {
+    var current = document.getElementsByClassName("active");
+    current[0].className = current[0].className.replace(" active", "");
+    this.className += " active";
+  });
+}
+
+/**tab script below**/
+function showTab(id) {
+  // Hide all tab contents
+  const allTabs = document.querySelectorAll('.tabContent');
+  allTabs.forEach(tab => tab.classList.remove('visible'));
+
+  // Remove active state from all tab buttons
+  const allButtons = document.querySelectorAll('.tab');
+  allButtons.forEach(btn => btn.classList.remove('active'));
+
+  // Show the selected tab and mark its button active
+  const contentToShow = document.getElementById(id);
+  const tabButton = document.querySelector(`.tab[onclick="showTab('${id}')"]`);
+
+  if (contentToShow && tabButton) {
+    contentToShow.classList.add('visible');
+    tabButton.classList.add('active');
+  }
+}
+
+
+
+    </script>
+</body>
+</html>

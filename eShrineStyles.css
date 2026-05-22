@@ -1,0 +1,284 @@
+:root {
+    --border-color: #ffffff;
+    --bg-color: rgb(153, 153, 153);
+    --button-color: #48487a;
+
+    --shrine-nav-background-color: #0000008e;
+
+    --navButton-background-image: linear-gradient(to right, #000000 0%, #00000062  51%, #ffffff  100%);
+    --navButton-box-shadow: 0px 0px 10px 5px rgb(0, 0, 0), 0px 10px 10px rgba(255, 255, 255, 0.205) inset, 0px 2px 12px rgba(255, 255, 255, 0.404) inset;
+
+}
+
+@font-face {
+    font-family: cyberSystem;
+    src: url(fonts/cybersystem2-3.ttf);
+}
+
+@font-face {
+    font-family: aliens;
+    src: url(fonts/DCC\ -\ The\ alien\ are\ coming.ttf);
+}
+
+@font-face {
+    font-family: bubblegum;
+    src: url(fonts/BUBBLEGUMS.TTF);
+}
+
+@font-face {
+    font-family: spaceage;
+    src: url(fonts/space\ age.ttf);
+}
+
+@font-face {
+    font-family: mingliu;
+    src: url('fonts/MINGLIU.ttf')
+}
+
+@font-face {
+    font-family: nintendo;
+    src: url('fonts/Nintendo-DS-BIOS.ttf')
+}
+
+hr {
+    width: 100%;
+}
+
+a {
+    text-decoration: none;
+    color: rgb(255, 255, 255);
+    font-family: cyberSystem;
+    transition: 0.5s;
+    
+}
+
+a:hover {
+    text-decoration: underline;
+    font-size: 30px;
+}   
+
+body {
+    background-color: black;
+}
+
+main {
+    border: 2px solid var(--border-color);
+    background-image: linear-gradient(135deg, rgba(0, 0, 0, 0), var(--bg-color));
+    width: 850px;
+    height: 500px;
+    margin: 180px auto;
+    padding: 5px;
+    align-items: center;
+
+}
+
+section { 
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    height: 100%;
+
+}
+
+
+
+.filterBar, .shrineNav, .shrineDesc {
+    background-color: var(--bg-color);
+    border: var(--border-color) 2px ridge;
+    border-radius: 5px;
+    padding: 5px;
+    margin: 1px;
+    box-shadow: 0px 0px 10px 5px rgb(0, 0, 0), 0px 10px 10px rgba(255, 255, 255, 0.205) inset, 0px 0px 12px rgba(255, 255, 255, 0.404) inset;
+    
+
+}
+
+.filterBar {
+    width: 100px;
+    background-color: var(--navButton-background-image);
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 100px;
+    border: none;
+    color: white;
+}
+
+#myBtnContainer {
+    display: flex;
+    flex-direction: column;
+}
+
+.filterButton {
+    font-size: 12px;
+    color: rgb(255, 255, 255);
+    cursor: pointer;
+    text-align: right;
+    align-items: center;
+    height: 25px;
+    margin-top: 5px;
+    border: none;
+    background-color: rgba(0, 0, 0, 0);
+    transition: 1s;
+    padding-right: 2px;
+    font-family: nintendo;
+
+    
+}
+
+.filterButton:hover {
+    border: 1px solid rgb(224, 164, 164);
+    letter-spacing: 2px;
+}
+
+.filterButton.active {
+    background-color: var(--button-color);
+    color: white;
+    font-weight: bold;
+    border: 1px solid rgb(224, 164, 164);
+    letter-spacing: 2px;
+}
+
+
+/*shrine nav start*/
+
+.shrineNav {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: none;
+    border: 2px ridge var(--border-color);
+    background-color: var(--shrine-nav-background-color);
+
+}
+
+
+.filterDiv {
+    display: none; /* Hidden by default */
+    flex-direction: row;
+    border: 1px solid rgb(0, 0, 0);
+    background-image: var(--navButton-background-image);
+    box-shadow: var(--navButton-box-shadow);
+    width: 100%;
+    height: 45px;
+    padding: 0;
+    cursor: pointer;
+    transition: 0.5s;
+    background-size: 200% auto;
+    color: rgba(255, 255, 255, 0.568); 
+    margin: 1px;
+           
+
+}
+
+
+.filterDiv:hover {
+    color: #ffffff;
+    border: 1px solid rgb(224, 164, 164);
+    text-decoration: none;
+}
+
+.filterDiv img {
+    width: 50px;
+    height: 30px;
+    margin: 5px;
+    border: var(--border-color) 1px solid;
+    cursor: pointer;
+    image-rendering: pixelated;
+    padding: 0;
+}
+
+.filterDiv p {
+    font-family: cyberSystem;
+    font-size: 20px;
+    margin-top: 10px;
+    padding: 0;
+}
+
+.filterDiv p::before {
+    content: '>';
+    display: inline;
+}
+
+
+.show {
+    display: flex;
+}
+/*shrine nav end*/
+
+/*shrine cards n info*/
+.shrineDesc {
+    background-color: var(--bg-color);
+    border: 2px ridge var(--border-color);
+    width: 500px;
+    flex-direction: column;
+    flex: 1.5;
+    color: rgb(255, 255, 255);
+
+    background-image: linear-gradient(50deg, var(--bg-color), transparent),
+                    url('shrineThumbnails/skyboxes_17.png');
+    background-size: cover;
+    background-position: center;
+    overflow-y: auto; 
+    box-shadow: 0px 0px 10px 5px rgba(255, 255, 255, 0.11), 0px 10px 20px rgb(255, 255, 255) inset, 0px 0px 12px rgb(255, 255, 255) inset;
+
+}
+
+.shrineCard {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+
+
+}   
+
+.shrineCard div {
+    display: flex;
+    flex-direction: column;
+    
+}
+
+.shrineCard img {
+    width: 100px;
+    height: 450px;
+    border-radius: 6px;
+    margin-top: 20px;
+
+}
+
+.shrineCard p, .shrineCard2 p {
+    font-family: aliens;
+    font-size: 16px;
+    margin-top: 10px;
+    padding: 0;
+}
+
+
+.shrineCard2 { /*second card style for shrine*/
+    display: flex;
+    flex-direction: column;
+
+}
+
+.shrineCard2 img {
+    width: 415px;
+    height: 100px;
+    border-radius: 6px;
+}
+
+.tabContent {
+    display: none;
+}
+
+.tabContent.visible {
+    display: flex;
+}
+
+/*additional*/ 
+
+
+#fors{
+    background-image: url('images/aaaa.jpg');
+    padding: 5px;
+    border-radius: 5px;
+}
